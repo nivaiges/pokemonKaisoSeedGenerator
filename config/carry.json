@@ -1,0 +1,15 @@
+{
+  "_comment": "Pokemon names must match exactly what UPR-ZX prints in the log.",
+  "mons": [
+    "Empoleon",
+    "Archeops",
+    "Blissey",
+    "Tangrowth",
+    "Electivire",
+    "Steelix",
+    "Zoroark",
+    "Dusknoir",
+    "Milotic",
+    "Infernape"
+  ]
+}

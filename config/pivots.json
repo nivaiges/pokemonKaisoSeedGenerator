@@ -1,0 +1,8 @@
+{
+  "_comment": "Exact area names from UPR-ZX log 'Set #N - <name> (rate=N)'. Each pivot area has multiple sub-tables (Grass/Cave, Doubles Grass, etc.); we score the ones that matter for ironman first encounters. If a name appears multiple times in the log (e.g. Floccesy Ranch early/late), we take the FIRST occurrence.",
+  "areas": [
+    "Route 19 Grass/Cave",
+    "Route 20 Grass/Cave",
+    "Floccesy Ranch Grass/Cave"
+  ]
+}

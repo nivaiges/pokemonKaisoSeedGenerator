@@ -1,0 +1,7 @@
+{
+  "_comment": "good_count = mons in pivot tables with bst_threshold <= BST < bst_ceiling. Ceiling is 598 because no real Pokemon has a vanilla BST of 598 or 599 — those values only appear when a 600-BST mon's randomized stats drift down by 1 or 2.",
+  "min_total_score": 1200,
+  "min_floor": 250,
+  "bst_threshold": 500,
+  "bst_ceiling": 598
+}

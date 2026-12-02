@@ -1,0 +1,33 @@
+# ROMs — never commit
+randomizer/*.nds
+randomizer/*.nds.bak
+
+# Randomizer JAR (vendored separately, large)
+randomizer/*.jar
+
+# Per-worker scratch
+tmp/
+
+# Runtime output
+data/keepers*.json
+data/scan_state.json
+data/progress.json
+data/play_config.json
+
+# Generated ROMs (user output)
+output/
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/

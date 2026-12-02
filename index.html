@@ -22,6 +22,12 @@
     --good: #4ade80;
     --warn: #fbbf24;
     --danger: #f87171;
+    --stat-hp: #4ade80;
+    --stat-atk: #ff6b6b;
+    --stat-def: #fbbf24;
+    --stat-spa: #60a5fa;
+    --stat-spd: #c084fc;
+    --stat-spe: #f472b6;
   }
 
   * { box-sizing: border-box; }
@@ -180,6 +186,207 @@
     accent-color: var(--accent);
   }
 
+  /* Starter stat filter */
+  .stat-filter {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-filter-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat-op {
+    display: inline-block;
+    width: 18px;
+    text-align: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 0;
+  }
+  .stat-op:hover { background: var(--bg-row-hover); color: var(--text); }
+  .stat-op.lt { color: var(--accent-text); }
+  .stat-filter-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .stat-filter-input > span:first-child {
+    display: inline-block;
+    min-width: 26px;
+    text-align: left;
+  }
+  .stat-filter-input input {
+    width: 50px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .stat-filter-input input:focus { outline: none; border-color: var(--accent); }
+  .stat-filter-input input::-webkit-outer-spin-button,
+  .stat-filter-input input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .stat-filter-clear {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--accent-text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .stat-filter-clear:hover { text-decoration: underline; }
+
+  /* Move filter */
+  .move-filter {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+  }
+  .move-filter-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .move-filter-head .move-filter-title { flex-shrink: 0; }
+  .move-filter-head .move-filter-clear { margin-left: auto; }
+  .move-filter-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .move-filter-clear {
+    font-size: 12px;
+    color: var(--accent-text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .move-filter-clear:hover { text-decoration: underline; }
+  .move-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 140px;
+    overflow-y: auto;
+  }
+  .move-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+  .move-chip:hover {
+    background: var(--bg-row-hover);
+    color: var(--text);
+  }
+  .move-chip.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .move-chip-count {
+    font-size: 10px;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+  }
+  .move-filter-empty {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* Play settings panel */
+  .play-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .play-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .play-panel-head:hover { background: var(--bg-row-hover); }
+  .play-panel-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .play-panel-status { font-size: 12px; color: var(--text-muted); font-family: "SF Mono", Menlo, Consolas, monospace; }
+  .play-panel-body { padding: 0 18px 14px; display: none; }
+  .play-panel.open .play-panel-body { display: block; }
+  .play-panel-body label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 12px 0 6px;
+  }
+  .play-panel-body input[type=text] {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .play-panel-body input[type=text]:focus { outline: none; border-color: var(--accent); }
+
+  .gen-btn {
+    background: transparent;
+    color: var(--accent-text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .gen-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .gen-btn:disabled { cursor: wait; opacity: 0.7; }
+  .gen-btn.success { color: var(--good); border-color: var(--good); }
+  .gen-btn.error { color: var(--danger); border-color: var(--danger); }
+  .gen-btn .gen-meta { color: var(--text-muted); margin-left: 6px; font-size: 11px; }
+
   /* Table */
   .table-wrap {
     background: var(--bg-card);
@@ -189,7 +396,7 @@
   }
   .thead, .row-main {
     display: grid;
-    grid-template-columns: 130px 1fr 100px 90px 90px 80px 50px;
+    grid-template-columns: 170px 1fr 100px 80px 80px 100px 80px 50px;
     gap: 12px;
     padding: 14px 18px;
     align-items: center;
@@ -216,9 +423,30 @@
   }
   .row-main:hover { background: var(--bg-row-hover); }
   .seed-id {
+    justify-self: start;
+    min-width: 160px;
+    text-align: center;
     font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
     font-size: 12px;
     color: var(--text-muted);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: all;
+  }
+  .seed-id:hover {
+    color: var(--accent-text);
+    border-color: var(--border-strong);
+    background: var(--accent-soft);
+  }
+  .seed-id.copied {
+    color: var(--good);
+    border-color: var(--good);
+    background: rgba(74, 222, 128, 0.08);
   }
   .starter-cell {
     display: flex;
@@ -264,6 +492,49 @@
     padding: 16px 18px;
     border-top: 1px solid var(--border);
   }
+  .starter-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .starter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .starter-title { font-weight: 600; }
+  .starter-stats { display: inline-flex; gap: 10px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .starter-moves { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; }
+  .starter-move { color: var(--text); white-space: nowrap; }
+  .starter-move.is-best { color: var(--warn); font-weight: 700; text-shadow: 0 0 8px rgba(251, 191, 36, 0.35); }
+  .move-chip.is-best { color: var(--warn); border-color: rgba(251, 191, 36, 0.45); }
+  .move-chip.is-best.selected { background: rgba(251, 191, 36, 0.15); border-color: var(--warn); color: var(--warn); }
+  .starter-move-toggle {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 11px;
+    color: var(--accent-text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .starter-move-toggle:hover { text-decoration: underline; }
+  .starter-move-lv {
+    display: inline-block;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
   .area-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -283,15 +554,31 @@
   .area-meta { color: var(--text-muted); font-size: 12px; }
   .mon-row {
     display: grid;
-    grid-template-columns: 1fr 80px 60px;
-    gap: 10px;
+    grid-template-columns: 130px 1fr 80px 60px;
+    gap: 12px;
     padding: 5px 0;
     font-size: 13px;
     align-items: center;
   }
   .mon-row + .mon-row { border-top: 1px solid var(--border); }
-  .mon-name { display: flex; align-items: center; gap: 8px; }
+  .mon-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .mon-stat { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .mon-stat-best { color: var(--warn); font-weight: 700; }
+
+  .mon-stats-inline {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(60px, 1fr));
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-hp  { color: var(--stat-hp); }
+  .st-atk { color: var(--stat-atk); }
+  .st-def { color: var(--stat-def); }
+  .st-spa { color: var(--stat-spa); }
+  .st-spd { color: var(--stat-spd); }
+  .st-spe { color: var(--stat-spe); }
 
   .empty {
     padding: 48px 16px;
@@ -307,10 +594,61 @@
     margin-top: 14px;
   }
 
+  /* Pagination + search */
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .pager-controls { display: flex; gap: 8px; align-items: center; }
+  .pager-btn {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pager-btn:hover:not(:disabled) { background: var(--bg-row-hover); border-color: var(--border-strong); }
+  .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .pager-status { font-variant-numeric: tabular-nums; }
+  .pager select {
+    background: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .search-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    width: 180px;
+    font-family: inherit;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-dim); }
+
   /* Responsive */
   @media (max-width: 900px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .thead, .row-main { grid-template-columns: 90px 1fr 70px 50px 60px 40px 24px; gap: 8px; font-size: 12px; }
+    .thead, .row-main { grid-template-columns: 90px 1fr 70px 50px 60px 80px 40px 24px; gap: 8px; font-size: 12px; }
     .wrap { padding: 20px 14px 48px; }
   }
 </style>
@@ -365,6 +703,54 @@
     <label class="checkbox-label">
       <input type="checkbox" id="starter-carry" /> Starter must be carry
     </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="starter-only" /> Show starter only
+    </label>
+    <label class="checkbox-label" title="Starter must know at least one of: Judgment, Psystrike, Flash Cannon, Water Spout, Eruption, Shadow Ball, Sludge Wave, Flamethrower, Ice Beam, Thunderbolt, Aura Sphere, Secret Sword, Dragon Pulse, Earth Power, Extrasensory, Dark Pulse, Tail Glow, Nasty Plot, Fiery Dance, Scald">
+      <input type="checkbox" id="best-moves-only" /> Best moves only
+    </label>
+    <div class="filter-group" style="margin-left:auto">
+      <input type="search" class="search-input" id="search-box" placeholder="Search seed or starter…" />
+    </div>
+  </div>
+
+  <div class="stat-filter" id="stat-filter">
+    <span class="stat-filter-title">Starter stats (click ≥ to flip to ≤)</span>
+    <label class="stat-filter-input"><span style="min-width:30px">BST</span>  <span class="stat-op" data-stat="bst" onclick="toggleStatOp('bst')">≥</span> <input type="number" min="0" max="800" data-stat="bst" placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-hp">HP</span>  <span class="stat-op" data-stat="hp"  onclick="toggleStatOp('hp')">≥</span>  <input type="number" min="0" max="255" data-stat="hp"  placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-atk">Atk</span> <span class="stat-op" data-stat="atk" onclick="toggleStatOp('atk')">≥</span> <input type="number" min="0" max="255" data-stat="atk" placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-def">Def</span> <span class="stat-op" data-stat="def" onclick="toggleStatOp('def')">≥</span> <input type="number" min="0" max="255" data-stat="def" placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-spa">SpA</span> <span class="stat-op" data-stat="spa" onclick="toggleStatOp('spa')">≥</span> <input type="number" min="0" max="255" data-stat="spa" placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-spd">SpD</span> <span class="stat-op" data-stat="spd" onclick="toggleStatOp('spd')">≥</span> <input type="number" min="0" max="255" data-stat="spd" placeholder=""></label>
+    <label class="stat-filter-input"><span class="st-spe">Spe</span> <span class="stat-op" data-stat="spe" onclick="toggleStatOp('spe')">≥</span> <input type="number" min="0" max="255" data-stat="spe" placeholder=""></label>
+    <label class="checkbox-label" style="margin-left:8px"><input type="checkbox" id="balanced-def" /> Def/SpD within 20</label>
+    <span class="stat-filter-clear" id="stat-filter-clear">clear</span>
+  </div>
+
+  <div class="move-filter">
+    <div class="move-filter-head">
+      <span class="move-filter-title">Filter by starter Lv1 move</span>
+      <input type="search" class="search-input" id="move-search" placeholder="Search moves…" style="width:160px" />
+      <span class="move-filter-clear" id="move-filter-clear">clear</span>
+    </div>
+    <div class="move-filter-list" id="move-filter-list"></div>
+  </div>
+
+  <div class="play-panel" id="play-panel">
+    <div class="play-panel-head" onclick="togglePlayPanel()">
+      <span class="play-panel-title">Play settings</span>
+      <span class="play-panel-status" id="play-panel-status">…</span>
+    </div>
+    <div class="play-panel-body">
+      <label for="play-rom">Clean ROM path</label>
+      <input type="text" id="play-rom" placeholder="C:\path\to\pokemon-bw2.nds" />
+      <label for="play-output">Output directory</label>
+      <input type="text" id="play-output" placeholder="C:\path\to\output" />
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-primary" id="play-save">Save</button>
+        <button class="btn" onclick="openOutputFolder()">Open output folder</button>
+      </div>
+    </div>
   </div>
 
   <div class="table-wrap">
@@ -374,60 +760,173 @@
       <div data-sort="score" class="num-cell">Score ↓</div>
       <div data-sort="count" class="num-cell">Good</div>
       <div data-sort="floor" class="num-cell">Floor</div>
+      <div data-sort="best" class="num-cell">Best</div>
       <div data-sort="carry" class="num-cell">Carry</div>
       <div></div>
     </div>
     <div id="tbody"></div>
   </div>
 
+  <div class="pager" id="pager">
+    <span class="pager-status" id="pager-status">—</span>
+    <div class="pager-controls">
+      <select id="page-size">
+        <option value="50">50 / page</option>
+        <option value="100" selected>100 / page</option>
+        <option value="250">250 / page</option>
+        <option value="500">500 / page</option>
+      </select>
+      <button class="pager-btn" id="page-first">« first</button>
+      <button class="pager-btn" id="page-prev">‹ prev</button>
+      <button class="pager-btn" id="page-next">next ›</button>
+      <button class="pager-btn" id="page-last">last »</button>
+    </div>
+  </div>
+
   <p class="footer-note">Click a column header to sort · Click a row to expand details</p>
 </div>
 
 <script>
-const seeds = [
-  {id:"0xA42F19B", starter:"Totodile", starterBst:314, starterCarry:false, score:1612, count:9, floor:412, carry:2,
-    areas:[
-      {name:"Route 19", score:660, count:2, mons:[["Garchomp",600,50,true],["Salamence",600,50,true]]},
-      {name:"Route 20", score:540, count:4, mons:[["Dragonite",600,30,true],["Hydreigon",600,25,true],["Tyranitar",600,20,true],["Metagross",600,15,true],["Spinda",360,10,false]]},
-      {name:"Floccesy Ranch", score:412, count:3, mons:[["Gyarados",540,40,false],["Aerodactyl",515,30,false],["Lapras",535,20,false],["Tauros",490,10,false]]}
-    ]},
-  {id:"0xC81D33A", starter:"Azumarill", starterBst:420, starterCarry:true, score:1389, count:6, floor:298, carry:1,
-    areas:[
-      {name:"Route 19", score:498, count:2, mons:[["Conkeldurr",505,45,false],["Hitmontop",455,35,false],["Rattata",253,20,false]]},
-      {name:"Route 20", score:593, count:3, mons:[["Garchomp",600,40,true],["Excadrill",508,30,false],["Mienshao",510,20,false],["Cascoon",205,10,false]]},
-      {name:"Floccesy Ranch", score:298, count:1, mons:[["Sigilyph",490,30,false],["Misdreavus",435,25,false],["Pidgey",251,25,false],["Bidoof",250,20,false]]}
-    ]},
-  {id:"0xF02B47C", starter:"Charmander", starterBst:309, starterCarry:false, score:1247, count:7, floor:241, carry:1,
-    areas:[
-      {name:"Route 19", score:512, count:3, mons:[["Heracross",500,40,false],["Scizor",500,30,false],["Gallade",518,20,false],["Spinda",360,10,false]]},
-      {name:"Route 20", score:494, count:3, mons:[["Volcarona",550,35,false],["Chandelure",520,30,false],["Crobat",535,20,false],["Rattata",253,15,false]]},
-      {name:"Floccesy Ranch", score:241, count:1, mons:[["Whimsicott",480,30,true],["Audino",445,25,false],["Bidoof",250,25,false],["Pidgey",251,20,false]]}
-    ]},
-  {id:"0x7B19E2D", starter:"Bulbasaur", starterBst:318, starterCarry:false, score:1098, count:5, floor:312, carry:0,
-    areas:[
-      {name:"Route 19", score:312, count:1, mons:[["Lucario",525,30,false],["Spinda",360,30,false],["Pidgey",251,25,false],["Rattata",253,15,false]]},
-      {name:"Route 20", score:445, count:2, mons:[["Salamence",600,30,false],["Flygon",520,25,false],["Tropius",460,25,false],["Cascoon",205,20,false]]},
-      {name:"Floccesy Ranch", score:341, count:2, mons:[["Mamoswine",530,35,false],["Donphan",500,25,false],["Bidoof",250,25,false],["Pidgey",251,15,false]]}
-    ]},
-  {id:"0xD55A801", starter:"Mudkip", starterBst:310, starterCarry:false, score:987, count:6, floor:188, carry:0,
-    areas:[
-      {name:"Route 19", score:412, count:3, mons:[["Mienshao",510,35,false],["Toxicroak",490,30,false],["Krookodile",519,20,false],["Pidgey",251,15,false]]},
-      {name:"Route 20", score:387, count:2, mons:[["Hippowdon",525,30,false],["Garbodor",474,30,false],["Stantler",465,25,false],["Spinda",360,15,false]]},
-      {name:"Floccesy Ranch", score:188, count:1, mons:[["Espeon",525,25,false],["Bidoof",250,40,false],["Pidgey",251,20,false],["Rattata",253,15,false]]}
-    ]},
-  {id:"0x3F90C5E", starter:"Gible", starterBst:300, starterCarry:true, score:912, count:4, floor:201, carry:1,
-    areas:[
-      {name:"Route 19", score:201, count:1, mons:[["Aggron",530,20,false],["Pidgey",251,40,false],["Rattata",253,25,false],["Bidoof",250,15,false]]},
-      {name:"Route 20", score:412, count:2, mons:[["Tyranitar",600,30,true],["Garchomp",600,15,true],["Vanilluxe",535,30,false],["Cascoon",205,25,false]]},
-      {name:"Floccesy Ranch", score:299, count:1, mons:[["Snorlax",540,30,false],["Bibarel",410,30,false],["Pidgey",251,25,false],["Bidoof",250,15,false]]}
-    ]},
-  {id:"0x8E2F71B", starter:"Treecko", starterBst:310, starterCarry:false, score:854, count:5, floor:155, carry:0,
-    areas:[
-      {name:"Route 19", score:412, count:2, mons:[["Gallade",518,40,false],["Hitmonlee",455,30,false],["Spinda",360,20,false],["Bidoof",250,10,false]]},
-      {name:"Route 20", score:287, count:2, mons:[["Aerodactyl",515,25,false],["Skarmory",465,30,false],["Pidgey",251,30,false],["Rattata",253,15,false]]},
-      {name:"Floccesy Ranch", score:155, count:1, mons:[["Crawdaunt",468,25,false],["Surskit",269,40,false],["Pidgey",251,20,false],["Bidoof",250,15,false]]}
-    ]}
-];
+let seeds = [];
+let progress = { scanned: 0, keepers: 0, seeds_per_min: 0 };
+
+const POLL_MS = 5000;
+const KEEPERS_URL = "data/keepers.json";
+const PROGRESS_URL = "data/progress.json";
+
+async function fetchJson(url, fallback) {
+  try {
+    const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return fallback;
+    return await r.json();
+  } catch (e) {
+    return fallback;
+  }
+}
+
+let currentPage = 0;
+let pageSize = 100;
+let searchTerm = "";
+let lastSeedSig = "";
+
+async function reload() {
+  const [k, p] = await Promise.all([
+    fetchJson(KEEPERS_URL, []),
+    fetchJson(PROGRESS_URL, progress),
+  ]);
+  const next = Array.isArray(k) ? k : [];
+  // Cheap signature so we only invalidate caches when the dataset actually changes.
+  const sig = next.length + ":" + (next[next.length - 1]?.id || "");
+  if (sig !== lastSeedSig) {
+    seeds = next;
+    lastSeedSig = sig;
+  }
+  progress = p || progress;
+  updateHeader();
+  render();
+}
+
+// ---- Play settings panel + Generate ROM ---------------------------------
+
+let playConfig = { rom_path: "", output_dir: "" };
+
+function togglePlayPanel() {
+  document.getElementById("play-panel").classList.toggle("open");
+}
+
+async function loadPlayConfig() {
+  const cfg = await fetchJson("/api/play_config", null);
+  if (!cfg) return;
+  playConfig = cfg;
+  document.getElementById("play-rom").value = cfg.rom_path || "";
+  document.getElementById("play-output").value = cfg.output_dir || "";
+  updatePlayStatus();
+}
+
+function updatePlayStatus() {
+  const status = document.getElementById("play-panel-status");
+  if (!playConfig.rom_path || !playConfig.output_dir) {
+    status.textContent = "not configured";
+    status.style.color = "var(--warn)";
+  } else {
+    status.textContent = playConfig.output_dir;
+    status.style.color = "var(--text-muted)";
+  }
+}
+
+async function savePlayConfig() {
+  const payload = {
+    rom_path: document.getElementById("play-rom").value.trim(),
+    output_dir: document.getElementById("play-output").value.trim(),
+  };
+  const r = await fetch("/api/play_config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  playConfig = await r.json();
+  updatePlayStatus();
+}
+
+async function openOutputFolder() {
+  if (!playConfig.output_dir) {
+    alert("Set the output directory first.");
+    return;
+  }
+  await fetch("/api/open_folder", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path: playConfig.output_dir }),
+  });
+}
+
+async function generateRom(btn) {
+  const seedHex = btn.dataset.seedHex;
+  const seed = BigInt(seedHex).toString();
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Generating ROM…";
+  btn.classList.remove("success", "error");
+  try {
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ seed: seed }),
+    });
+    const data = await r.json();
+    if (data.success) {
+      btn.classList.add("success");
+      btn.innerHTML = `✓ Saved <span class="gen-meta">(${data.elapsed_sec}s)</span>`;
+    } else {
+      btn.classList.add("error");
+      btn.innerHTML = `✕ Failed <span class="gen-meta">${(data.error || "").slice(0, 80)}</span>`;
+      console.error("generate failed:", data);
+    }
+  } catch (e) {
+    btn.classList.add("error");
+    btn.innerHTML = `✕ ${e.message}`;
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => {
+      btn.classList.remove("success", "error");
+      btn.textContent = orig;
+    }, 6000);
+  }
+}
+
+function updateHeader() {
+  const topScore = seeds.reduce((m, s) => Math.max(m, s.score || 0), 0);
+  const carryHits = seeds.reduce((n, s) => n + (s.carry > 0 ? 1 : 0), 0);
+  document.getElementById("hdr-scanned").textContent = (progress.scanned || 0).toLocaleString();
+  document.getElementById("hdr-keepers").textContent = (progress.keepers || seeds.length).toLocaleString();
+  const cards = document.querySelectorAll(".stat .stat-value");
+  if (cards.length >= 4) {
+    cards[0].textContent = (progress.scanned || 0).toLocaleString();
+    cards[1].textContent = (progress.keepers || seeds.length).toLocaleString();
+    cards[2].textContent = carryHits.toLocaleString();
+    cards[3].textContent = topScore.toLocaleString();
+  }
+}
 
 let sortKey = "score";
 let sortDir = -1;
@@ -436,34 +935,115 @@ let paused = false;
 
 function fmt(n) { return Math.round(n).toLocaleString(); }
 
-function monRow(m) {
-  const [name, bst, rate, isCarry] = m;
-  const carryMark = isCarry ? '<span class="pill">carry</span>' : '';
+const STAT_ORDER = [
+  ["hp", "HP"], ["atk", "Atk"], ["def", "Def"],
+  ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"]
+];
+
+function statSpans(stats) {
+  if (!stats) return "";
+  return STAT_ORDER
+    .filter(([k]) => stats[k] != null)
+    .map(([k, label]) => `<span class="st-${k}">${label} ${stats[k]}</span>`)
+    .join("");
+}
+
+function monRow(m, bestBst) {
+  // Backward compat: tolerate both old [name,bst,rate,carry] tuples and new objects.
+  const mon = Array.isArray(m)
+    ? { name: m[0], bst: m[1], rate: m[2], carry: m[3], stats: null }
+    : m;
+  const carryMark = mon.carry ? '<span class="pill">carry</span>' : '';
+  const inlineStats = mon.stats
+    ? `<span class="mon-stats-inline">${statSpans(mon.stats)}</span>`
+    : "<span></span>";
+  const isBest = bestBst != null && mon.bst === bestBst;
   return `<div class="mon-row">
-    <span class="mon-name">${name} ${carryMark}</span>
-    <span class="mon-stat">${bst} BST</span>
-    <span class="mon-stat">${rate}%</span>
+    <span class="mon-name">${mon.name} ${carryMark}</span>
+    ${inlineStats}
+    <span class="mon-stat ${isBest ? 'mon-stat-best' : ''}">${mon.bst} BST</span>
+    <span class="mon-stat">${mon.rate}%</span>
   </div>`;
 }
 
 function areaCard(a) {
+  const bestBst = a.best ? a.best.bst : null;
+  const bestMeta = a.best ? ` · best <strong>${a.best.name}</strong> ${a.best.bst}` : "";
   return `<div class="area-card">
     <div class="area-head">
       <span class="area-name">${a.name}</span>
-      <span class="area-meta">score ${fmt(a.score)} · ${a.count} good</span>
+      <span class="area-meta">score ${fmt(a.score)} · ${a.count} good${bestMeta}</span>
     </div>
-    ${a.mons.map(monRow).join("")}
+    ${a.mons.map(m => monRow(m, bestBst)).join("")}
   </div>`;
+}
+
+function starterCard(s) {
+  if (!s.starterMoves || s.starterMoves.length === 0) return "";
+  const stats = s.starterStats ? statSpans(s.starterStats) : "";
+  const reveal = revealedMovesets.has(s.id);
+  // Default: only what the starter knows on receive (Level 1). Toggle reveals
+  // the full learnset — peeking, but explicitly opted-in per starter.
+  const visibleMoves = reveal
+    ? [...s.starterMoves].sort((a, b) => a.level - b.level)
+    : s.starterMoves.filter(m => m.level <= 1);
+  const moves = visibleMoves
+    .map(m => {
+      const cls = "starter-move" + (BEST_MOVES.has(normalizeMove(m.name)) ? " is-best" : "");
+      return reveal
+        ? `<span class="${cls}"><span class="starter-move-lv">Lv${m.level}</span> ${m.name}</span>`
+        : `<span class="${cls}">${m.name}</span>`;
+    })
+    .join("");
+  const totalMoves = s.starterMoves.length;
+  const lv1Count = s.starterMoves.filter(m => m.level <= 1).length;
+  const toggleLabel = reveal
+    ? `▾ hide future moves`
+    : (totalMoves > lv1Count ? `▸ peek full learnset (${totalMoves - lv1Count} more)` : "");
+  const toggle = toggleLabel
+    ? `<span class="starter-move-toggle" onclick="event.stopPropagation();toggleStarterMoveset('${s.id}')">${toggleLabel}</span>`
+    : "";
+  return `<div class="starter-card">
+    <div class="starter-head">
+      <span class="starter-title">${s.starter} <span class="bst-tag">${s.starterBst} BST</span>${toggle}</span>
+      <span class="starter-stats">${stats}</span>
+    </div>
+    <div class="starter-moves">${moves || '<span class="bst-tag">no Lv1 moves</span>'}</div>
+  </div>`;
+}
+
+const revealedMovesets = new Set();
+
+function toggleStarterMoveset(seedId) {
+  if (revealedMovesets.has(seedId)) revealedMovesets.delete(seedId);
+  else revealedMovesets.add(seedId);
+  render();
 }
 
 function expandedView(s) {
   return `<div class="expand">
-    ${s.areas.map(areaCard).join("")}
+    ${starterCard(s)}
+    ${starterOnly ? "" : s.areas.map(areaCard).join("")}
     <div class="btn-row">
-      <button class="btn" onclick="event.stopPropagation();alert('Detailed analysis for ${s.id}')">Analyze</button>
+      <button class="btn gen-btn" data-seed-hex="${s.id}" onclick="event.stopPropagation();generateRom(this)">Generate ROM</button>
       <button class="btn" onclick="event.stopPropagation();alert('Favorited ${s.id}')">Favorite</button>
     </div>
   </div>`;
+}
+
+function copySeed(hexId, el) {
+  const decimal = BigInt(hexId).toString();
+  navigator.clipboard.writeText(decimal).then(() => {
+    const orig = el.textContent;
+    el.textContent = "✓ copied";
+    el.classList.add("copied");
+    setTimeout(() => {
+      el.textContent = orig;
+      el.classList.remove("copied");
+    }, 1500);
+  }).catch(() => {
+    prompt("Copy this seed and paste into UPR-ZX 'Premade Seed':", decimal);
+  });
 }
 
 function row(s) {
@@ -472,13 +1052,17 @@ function row(s) {
   const carryHits = s.carry > 0
     ? `<span class="carry-pos">${s.carry}</span>`
     : `<span class="carry-zero">0</span>`;
+  const bestCell = s.best
+    ? `${s.best.bst} <span class="bst-tag">${s.best.name}</span>`
+    : `<span class="carry-zero">—</span>`;
   return `<div class="row ${isExp ? "expanded" : ""}" data-id="${s.id}">
     <div class="row-main">
-      <div class="seed-id">${s.id}</div>
+      <div class="seed-id" title="Click to copy" onclick="event.stopPropagation();copySeed('${s.id}', this)">${BigInt(s.id).toString()}</div>
       <div class="starter-cell">${s.starter} <span class="bst-tag">${s.starterBst}</span> ${carryBadge}</div>
       <div class="num-cell num-strong">${fmt(s.score)}</div>
       <div class="num-cell">${s.count}</div>
       <div class="num-cell">${fmt(s.floor)}</div>
+      <div class="num-cell">${bestCell}</div>
       <div class="num-cell">${carryHits}</div>
       <div class="chevron">${isExp ? "▾" : "▸"}</div>
     </div>
@@ -486,34 +1070,157 @@ function row(s) {
   </div>`;
 }
 
-function getFiltered() {
+const selectedMoves = new Set();
+let moveSearchTerm = "";
+let bestMovesOnly = false;
+
+// Curated S-tier moves. Comparison is case-insensitive + spelling-tolerant.
+const BEST_MOVES = new Set([
+  "judgment", "judgement", "psystrike", "flash cannon",
+  "water spout", "eruption",
+  "shadow ball",
+  "sludge wave",
+  "flamethrower", "ice beam", "thunderbolt", "aura sphere",
+  "secret sword", "dragon pulse", "earth power", "extrasensory", "dark pulse",
+  "tail glow", "nasty plot", "fiery dance", "scald",
+]);
+
+function normalizeMove(name) {
+  return (name || "").toLowerCase().trim();
+}
+
+function starterKnowsBestMove(s) {
+  for (const m of (s.starterMoves || [])) {
+    if (m.level <= 1 && BEST_MOVES.has(normalizeMove(m.name))) return true;
+  }
+  return false;
+}
+// null = no filter for that stat. Number = compare against starter's stat
+// using the operator in starterStatOp. 'bst' is the starter's total BST.
+const starterStatValue = { bst: null, hp: null, atk: null, def: null, spa: null, spd: null, spe: null };
+const starterStatOp    = { bst: ">=", hp: ">=", atk: ">=", def: ">=", spa: ">=", spd: ">=", spe: ">=" };
+let balancedDef = false;
+let starterOnly = false;
+
+function starterLv1Moves(s) {
+  return new Set((s.starterMoves || []).filter(m => m.level <= 1).map(m => m.name));
+}
+
+function getFiltered(opts) {
+  const skipMoveFilter = opts && opts.skipMoveFilter;
   const minScore = +document.getElementById("min-score").value;
   const minFloor = +document.getElementById("min-floor").value;
   const carryOnly = document.getElementById("carry-only").checked;
   const starterCarry = document.getElementById("starter-carry").checked;
+  const q = (searchTerm || "").trim().toLowerCase();
   return seeds.filter(s => {
     if (s.score < minScore) return false;
     if (s.floor < minFloor) return false;
     if (carryOnly && s.carry === 0) return false;
     if (starterCarry && !s.starterCarry) return false;
+    if (!skipMoveFilter && selectedMoves.size > 0) {
+      const moves = starterLv1Moves(s);
+      let hasAny = false;
+      for (const m of selectedMoves) {
+        if (moves.has(m)) { hasAny = true; break; }
+      }
+      if (!hasAny) return false;
+    }
+    if (bestMovesOnly && !starterKnowsBestMove(s)) return false;
+    const ss = s.starterStats || {};
+    for (const k in starterStatValue) {
+      const v = starterStatValue[k];
+      if (v == null) continue;
+      const actual = k === "bst" ? (s.starterBst || 0) : (ss[k] || 0);
+      if (starterStatOp[k] === ">=" && actual < v) return false;
+      if (starterStatOp[k] === "<=" && actual > v) return false;
+    }
+    if (balancedDef) {
+      const d = ss.def || 0;
+      const sd = ss.spd || 0;
+      if (Math.abs(d - sd) > 20) return false;
+    }
+    if (q) {
+      const hex = s.id.toLowerCase();
+      const dec = BigInt(s.id).toString();
+      const starter = (s.starter || "").toLowerCase();
+      if (!hex.includes(q) && !dec.includes(q) && !starter.includes(q)) return false;
+    }
     return true;
   });
 }
 
+function renderMoveFilter() {
+  // Compute counts over seeds that pass every other filter — so the move list
+  // adapts to whatever the user has narrowed down to.
+  const visible = getFiltered({ skipMoveFilter: true });
+  const counts = new Map();
+  for (const s of visible) {
+    for (const name of starterLv1Moves(s)) {
+      // When "Best moves only" is on, restrict chips to the curated S-tier list
+      // — chasing Stealth Rock alongside Tail Glow defeats the point of the mode.
+      if (bestMovesOnly && !BEST_MOVES.has(normalizeMove(name))) continue;
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+  }
+  // Keep currently-selected moves visible (with count 0) so user can deselect.
+  for (const m of selectedMoves) {
+    if (!counts.has(m)) counts.set(m, 0);
+  }
+  let moves = [...counts.entries()];
+  const q = (moveSearchTerm || "").trim().toLowerCase();
+  if (q) {
+    // Always keep selected moves visible even if they don't match search.
+    moves = moves.filter(([name]) => name.toLowerCase().includes(q) || selectedMoves.has(name));
+  }
+  moves.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const list = document.getElementById("move-filter-list");
+  if (moves.length === 0) {
+    list.innerHTML = '<span class="move-filter-empty">no keepers loaded yet</span>';
+    return;
+  }
+  list.innerHTML = moves.map(([name, cnt]) => {
+    const sel = selectedMoves.has(name) ? " selected" : "";
+    const best = BEST_MOVES.has(normalizeMove(name)) ? " is-best" : "";
+    return `<span class="move-chip${sel}${best}" onclick="toggleMoveFilter('${name.replace(/'/g, "\\'")}')">${name} <span class="move-chip-count">${cnt}</span></span>`;
+  }).join("");
+}
+
+function toggleMoveFilter(name) {
+  if (selectedMoves.has(name)) selectedMoves.delete(name);
+  else selectedMoves.add(name);
+  resetPage();
+  render();
+}
+
+function clearMoveFilter() {
+  selectedMoves.clear();
+  resetPage();
+  render();
+}
+
 function render() {
+  renderMoveFilter();
   const filtered = getFiltered();
-  const sortMap = { id: "id", starter: "starter", score: "score", count: "count", floor: "floor", carry: "carry" };
+  const sortMap = { id: "id", starter: "starterBst", score: "score", count: "count", floor: "floor", best: "bestBst", carry: "carry" };
   const k = sortMap[sortKey];
   filtered.sort((a, b) => {
     const av = a[k], bv = b[k];
     if (typeof av === "string") return sortDir * av.localeCompare(bv);
     return sortDir * (av - bv);
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  if (currentPage < 0) currentPage = 0;
+  const start = currentPage * pageSize;
+  const paged = filtered.slice(start, start + pageSize);
+
   const tbody = document.getElementById("tbody");
   if (filtered.length === 0) {
     tbody.innerHTML = '<div class="empty">No seeds match these filters</div>';
   } else {
-    tbody.innerHTML = filtered.map(row).join("");
+    tbody.innerHTML = paged.map(row).join("");
   }
   document.querySelectorAll(".row-main").forEach(el => {
     el.addEventListener("click", () => {
@@ -529,25 +1236,67 @@ function render() {
     if (key === sortKey) label += sortDir < 0 ? " ↓" : " ↑";
     el.textContent = label;
   });
+  // pager
+  const status = filtered.length === 0
+    ? "0 results"
+    : `${(start + 1).toLocaleString()}–${Math.min(start + pageSize, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()} (page ${currentPage + 1}/${totalPages})`;
+  document.getElementById("pager-status").textContent = status;
+  document.getElementById("page-prev").disabled = currentPage === 0;
+  document.getElementById("page-first").disabled = currentPage === 0;
+  document.getElementById("page-next").disabled = currentPage >= totalPages - 1;
+  document.getElementById("page-last").disabled = currentPage >= totalPages - 1;
 }
+
+function gotoPage(p) {
+  currentPage = p;
+  render();
+}
+
+function resetPage() {
+  currentPage = 0;
+}
+
+function onFilterChange() { resetPage(); render(); }
 
 document.getElementById("min-score").addEventListener("input", e => {
   document.getElementById("min-score-out").textContent = e.target.value;
-  render();
+  onFilterChange();
 });
 document.getElementById("min-floor").addEventListener("input", e => {
   document.getElementById("min-floor-out").textContent = e.target.value;
-  render();
+  onFilterChange();
 });
-document.getElementById("carry-only").addEventListener("change", render);
-document.getElementById("starter-carry").addEventListener("change", render);
+document.getElementById("carry-only").addEventListener("change", onFilterChange);
+document.getElementById("starter-carry").addEventListener("change", onFilterChange);
 document.querySelectorAll("#thead [data-sort]").forEach(el => {
   el.addEventListener("click", () => {
     const key = el.dataset.sort;
     if (sortKey === key) sortDir = -sortDir;
     else { sortKey = key; sortDir = -1; }
+    resetPage();
     render();
   });
+});
+
+// Search box (debounced)
+let searchTimer = null;
+document.getElementById("search-box").addEventListener("input", e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchTerm = e.target.value;
+    onFilterChange();
+  }, 150);
+});
+
+// Pager
+document.getElementById("page-first").addEventListener("click", () => gotoPage(0));
+document.getElementById("page-prev").addEventListener("click", () => gotoPage(currentPage - 1));
+document.getElementById("page-next").addEventListener("click", () => gotoPage(currentPage + 1));
+document.getElementById("page-last").addEventListener("click", () => gotoPage(1e9));
+document.getElementById("page-size").addEventListener("change", e => {
+  pageSize = +e.target.value;
+  resetPage();
+  render();
 });
 
 document.getElementById("pause-btn").addEventListener("click", (e) => {
@@ -557,7 +1306,64 @@ document.getElementById("pause-btn").addEventListener("click", (e) => {
   document.querySelector(".live-dot").style.background = paused ? "var(--warn)" : "var(--good)";
 });
 
-render();
+document.getElementById("play-save").addEventListener("click", savePlayConfig);
+document.getElementById("move-filter-clear").addEventListener("click", clearMoveFilter);
+
+// Starter stat filters (per-stat min/max)
+function toggleStatOp(k) {
+  starterStatOp[k] = starterStatOp[k] === ">=" ? "<=" : ">=";
+  const el = document.querySelector(`.stat-op[data-stat="${k}"]`);
+  el.textContent = starterStatOp[k] === ">=" ? "≥" : "≤";
+  el.classList.toggle("lt", starterStatOp[k] === "<=");
+  onFilterChange();
+}
+document.querySelectorAll("#stat-filter input[data-stat]").forEach(input => {
+  input.addEventListener("input", e => {
+    const k = e.target.dataset.stat;
+    const raw = e.target.value.trim();
+    starterStatValue[k] = raw === "" ? null : parseInt(raw, 10);
+    if (!Number.isFinite(starterStatValue[k])) starterStatValue[k] = null;
+    onFilterChange();
+  });
+});
+document.getElementById("stat-filter-clear").addEventListener("click", () => {
+  for (const k in starterStatValue) {
+    starterStatValue[k] = null;
+    starterStatOp[k] = ">=";
+  }
+  document.querySelectorAll("#stat-filter input[data-stat]").forEach(i => { i.value = ""; });
+  document.querySelectorAll(".stat-op").forEach(el => {
+    el.textContent = "≥";
+    el.classList.remove("lt");
+  });
+  balancedDef = false;
+  document.getElementById("balanced-def").checked = false;
+  onFilterChange();
+});
+document.getElementById("balanced-def").addEventListener("change", e => {
+  balancedDef = e.target.checked;
+  onFilterChange();
+});
+document.getElementById("starter-only").addEventListener("change", e => {
+  starterOnly = e.target.checked;
+  render();
+});
+document.getElementById("best-moves-only").addEventListener("change", e => {
+  bestMovesOnly = e.target.checked;
+  onFilterChange();
+});
+
+let moveSearchTimer = null;
+document.getElementById("move-search").addEventListener("input", e => {
+  clearTimeout(moveSearchTimer);
+  moveSearchTimer = setTimeout(() => {
+    moveSearchTerm = e.target.value;
+    render();
+  }, 120);
+});
+loadPlayConfig();
+reload();
+setInterval(() => { if (!paused) reload(); }, POLL_MS);
 </script>
 </body>
 </html>
